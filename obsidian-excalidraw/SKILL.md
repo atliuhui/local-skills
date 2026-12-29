@@ -20,14 +20,14 @@ description: 生成“扁平化商务信息图”风格的 Excalidraw 图，适�
 - 统一网格：统一列宽、卡片高度和间距；优先 4 列布局。
 - 箭头为灰色细线：主流程 `#495057`，次级关系 `#5c677d`，弱关系 `#868e96` 或虚线。
 - 不使用阴影、渐变、Emoji 和多余装饰。
-- 详细色值、字号和布局规范见 `references/style-guide.md`。
+- 详细色值、字号、线宽和布局规范见 `configs/style.ini`，数值与说明（`#` 注释）都在该配置文件中，kit 直接读取。
 
 ## Workflow
 
 1. 判断图形类型：
    - **分层架构图**：按层组织，层背景带全宽，层内等宽列网格。
    - **功能流程图**：主流程横向或纵向排列阶段卡片，回流/辅助关系用虚线。
-2. 阅读 `references/style-guide.md` 选择配色、字号和布局参数。
+2. 阅读 `configs/style.ini` 选择配色、字号和布局参数（每个值的含义见其上方注释）。
 3. 使用 `scripts/excalidraw_kit.py` 构建图形，避免手写大量坐标和 JSON。
 4. 生成前运行 `validate()`，检查 ID、字段、字体、画布范围和文字溢出。
 5. 保存到用户指定目录：
@@ -46,10 +46,10 @@ from pathlib import Path
 
 SKILL_DIR = Path(r"<skill-root>/obsidian-excalidraw")
 sys.path.insert(0, str(SKILL_DIR / "scripts"))
-from excalidraw_kit import FlatDiagram, LAYER_THEMES, CARD_ACCENTS, TEXT
+from excalidraw_kit import FlatDiagram, LAYER_THEMES, CARD_ACCENTS, COLORS, FONT_SIZES
 
 d = FlatDiagram(width=1200, height=800)
-d.add_text("系统关键功能流程", 0, 22, 32, TEXT["title"], center_x=600)
+d.add_text("系统关键功能流程", 0, 22, FONT_SIZES["main_title"], COLORS["title"], center_x=600)
 d.layer_band(50, 300, 1100, 200, "blue", "业务处理", "核心流程")
 d.two_line_box(80, 360, 240, 80, "文档识别", "格式转换与图片转写",
                "#1971c2", "#1864ab")
@@ -103,5 +103,5 @@ tags: [excalidraw]
 
 ## Resources
 
-- 样式规范：[references/style-guide.md](references/style-guide.md)
+- 样式配置：[configs/style.ini](configs/style.ini)
 - 生成工具：[scripts/excalidraw_kit.py](scripts/excalidraw_kit.py)
